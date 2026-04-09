@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+
+  mongo:
+    image: mongo:latest
+    container_name: mongodb2
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  node:
+    image: node:20
+    container_name: node_api2
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+    command: node index.js
+
+volumes:
+  mongo_data:
